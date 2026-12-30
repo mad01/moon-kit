@@ -20,4 +20,5 @@ moon-kit is one Go module, `github.com/mad01/moon-kit`, under the MIT license. I
 
 - [Architecture](https://raw.githubusercontent.com/mad01/moon-kit/main/architecture.md): the packages, what imports what, and the files and variables they touch
 - [Releasing](https://raw.githubusercontent.com/mad01/moon-kit/main/docs/releasing.md): how a version is cut, and how to verify a module download
+- [Changelog](https://raw.githubusercontent.com/mad01/moon-kit/main/CHANGELOG.md): what changed in each release
 - [Agent instructions](https://raw.githubusercontent.com/mad01/moon-kit/main/CLAUDE.md): the rules and invariants for a coding agent that changes this repo
