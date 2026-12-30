@@ -20,7 +20,7 @@ type FileStore struct {
 
 // NewFileStore returns a FileStore in dir, creating dir when it is
 // missing. It removes the temp files a crash mid-save left behind; with
-// one writer per store (docs/adr/0037), no save is under way then.
+// one writer per store, no save is under way then.
 func NewFileStore(dir string) (*FileStore, error) {
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return nil, fmt.Errorf("workflow: create store dir: %w", err)

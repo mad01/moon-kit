@@ -2,7 +2,7 @@
 // parses their remotes. It is the shared git/file-tree layer under the
 // suspenders pre-commit guard and the belt write-time firewall, so the two
 // tools discover the same repos and derive the same org/repo names from
-// them (docs/adr/0010). GitCommand runs git in a tree with that tree's own
+// them. GitCommand runs git in a tree with that tree's own
 // command hooks turned off, for the suspenders scanner and guard.
 package repofind
 

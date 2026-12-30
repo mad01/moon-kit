@@ -1,5 +1,6 @@
 // Package workflow runs durable workflows: plain Go functions whose
-// finished steps survive a restart (docs/adr/0060).
+// finished steps survive a restart. The decision is thismoon ADR-0060:
+// https://github.com/mad01/thismoon/blob/main/docs/adr/0060-durable-workflows-replay-from-the-top-in-our-own-kit-package.md
 //
 // A workflow is a Func. Each advance runs it again from the top. A step
 // that finished in an earlier advance returns its saved result by name,
@@ -46,7 +47,7 @@
 // survive the round trip.
 //
 // A store has one writer: one Engine per store directory, in one process,
-// with no file locks (docs/adr/0037). The Engine locks a run while it
+// with no file locks. The Engine locks a run while it
 // loads, changes and saves it, never while its Func runs, so Tick advances
 // due runs in parallel, up to Config.Workers at a time, and starts a due
 // run as soon as a worker is free. A finished run stays in the store until

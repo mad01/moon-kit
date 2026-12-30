@@ -115,7 +115,7 @@ func mainCheckout(common string) string {
 }
 
 // CanonicalRepo normalizes a git remote URL to "host/owner/repo"
-// (github.com/mad01/dotfiles for both the SSH and HTTPS forms). It returns
+// (github.com/mad01/thismoon for both the SSH and HTTPS forms). It returns
 // "" for anything it cannot resolve, an empty remote or a bare local path,
 // so a caller matching an allowlist fails closed.
 func CanonicalRepo(remote string) string {

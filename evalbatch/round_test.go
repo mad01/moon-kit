@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/kit/workflow"
+	"github.com/mad01/moon-kit/workflow"
 )
 
 func TestRunID(t *testing.T) {
-	// kit/workflow's run id rule.
+	// Package workflow's run id rule.
 	valid := regexp.MustCompile(`^[a-z0-9][a-z0-9._-]{0,127}$`)
 	long := strings.Repeat("x", 300)
 

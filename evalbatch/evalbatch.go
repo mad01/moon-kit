@@ -5,7 +5,7 @@
 // same directory asks only what is left.
 //
 // A job is one unit of paid work, such as one case on one model at one
-// rep. A round is one try at a job: a flat kit/workflow run with one step,
+// rep. A round is one try at a job: a flat workflow run with one step,
 // the call. The first run of a job is round 1.
 //
 // The guarantees:
@@ -26,7 +26,7 @@
 //     changed.
 //
 // The package owns three entries in the directory: state/, the
-// kit/workflow store with one run per round; batch.json, the fingerprint
+// workflow store with one run per round; batch.json, the fingerprint
 // and when the first invocation started; and batch.lock. Everything else
 // there, such as rows, traces and a summary, is the caller's. What a call
 // saves is opaque JSON to the package: the caller decides its shape, and
@@ -56,7 +56,7 @@ import (
 
 	"github.com/gofrs/flock"
 
-	"github.com/mad01/thismoon/kit/workflow"
+	"github.com/mad01/moon-kit/workflow"
 )
 
 // DefaultMaxRounds is the rounds a job that keeps ending in an error row

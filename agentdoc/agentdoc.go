@@ -1,7 +1,9 @@
 // Package agentdoc renders a component's agent-facing operating doc, MCP
 // instructions, and error hints from one set of mechanical facts. Components
 // fill Facts from their own config and constants, so the rendered text
-// cannot drift from the code that serves it (docs/adr/0009).
+// cannot drift from the code that serves it. The decision is thismoon
+// ADR-0009:
+// https://github.com/mad01/thismoon/blob/main/docs/adr/0009-agent-facing-operating-docs.md
 package agentdoc
 
 import (
@@ -47,7 +49,7 @@ func Render(doc string, f Facts) (string, error) {
 // Instructions returns the fixed MCP instructions block: purpose, the
 // backing-service line (omitted for CLI-only tools with no BaseURL), and
 // where to turn on error. Three lines at most: ten servers inject this into
-// every session whether or not anything fails (docs/adr/0009).
+// every session whether or not anything fails.
 func Instructions(f Facts) string {
 	lines := []string{
 		fmt.Sprintf("%s: %s.", f.Bin, strings.TrimSuffix(f.Purpose, ".")),
@@ -86,7 +88,7 @@ func recovery(f Facts) string {
 
 // RegistrationSnippet returns the block that registers this component's MCP
 // server with the two clients the platform targets, for the `mcp` command's
-// help text. The wiring itself stays machine-private (docs/adr/0006), so the
+// help text. The wiring itself stays machine-private, so the
 // snippet is what a reader copies, not something the binary applies.
 func RegistrationSnippet(f Facts) string {
 	return fmt.Sprintf(`Register this server with a client:

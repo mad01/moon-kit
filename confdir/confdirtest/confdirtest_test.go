@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/mad01/thismoon/kit/confdir"
+	"github.com/mad01/moon-kit/confdir"
 )
 
 // TestIsolateOverridesRunnerRoots starts from the environment a Linux CI

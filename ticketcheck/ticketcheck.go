@@ -1,4 +1,4 @@
-// Package ticketcheck finds private tracker IDs in the text a reader of this
+// Package ticketcheck finds private tracker IDs in the text a reader of a
 // public repository sees: Go comments and markdown. Such an ID points at a
 // tracker the reader cannot open, so the sentence has to carry the fact on
 // its own, or name the public pull request.
@@ -6,6 +6,16 @@
 // Go string literals are left alone, since tests feed tracker keys to the
 // code that parses them. Generated files and fixtures are left alone too.
 // The caller passes the repository as an fs.FS, so tests can hand it a map.
+//
+// A repository gates itself with a test that calls Check on its own root:
+//
+//	problems, err := ticketcheck.Check(os.DirFS("..")) // the path up to the root
+//	if err != nil {
+//		t.Fatal(err)
+//	}
+//	for _, p := range problems {
+//		t.Error(p)
+//	}
 package ticketcheck
 
 import (
@@ -32,7 +42,7 @@ var (
 	skipped = []*regexp.Regexp{
 		// release-please writes these from commit subjects.
 		regexp.MustCompile(`(^|/)CHANGELOG\.md$`),
-		// Rebuilt from the upgrade notes at each release.
+		// thismoon rebuilds this one from its upgrade notes at each release.
 		regexp.MustCompile(`^docs/UPGRADING\.md$`),
 		// Test fixtures and eval cases copy text from elsewhere.
 		regexp.MustCompile(`(^|/)(testdata|evals)/`),

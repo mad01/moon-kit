@@ -1,6 +1,8 @@
 // Package doctor runs a component's executable self-checks: the shared
 // diagnostics behind `<bin> doctor` for serve-bearing components, covering
-// service reachable, store readable, and version skew (docs/adr/0009).
+// service reachable, store readable, and version skew. The decision is
+// thismoon ADR-0009:
+// https://github.com/mad01/thismoon/blob/main/docs/adr/0009-agent-facing-operating-docs.md
 package doctor
 
 import (
@@ -15,8 +17,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mad01/thismoon/buildinfo"
-	"github.com/mad01/thismoon/kit/agentdoc"
+	"github.com/mad01/moon-kit/agentdoc"
+	"github.com/mad01/moon-kit/buildinfo"
 )
 
 // Check is one named diagnostic. Run returns nil when the check passes.

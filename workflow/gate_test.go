@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/kit/workflow"
+	"github.com/mad01/moon-kit/workflow"
 )
 
 // gate is a Config.Gate that notes each try it is asked about and holds

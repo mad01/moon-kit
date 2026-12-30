@@ -1,6 +1,6 @@
 // Package agentcli builds the cobra commands behind a component's
 // agent-facing surfaces: `docs` printing the embedded operating doc and
-// `doctor` running the kit/doctor checks. It lives beside agentdoc so
+// `doctor` running the doctor package's checks. It lives beside agentdoc so
 // agentdoc itself stays free of the cobra dependency.
 package agentcli
 
@@ -10,8 +10,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/kit/agentdoc"
-	"github.com/mad01/thismoon/kit/doctor"
+	"github.com/mad01/moon-kit/agentdoc"
+	"github.com/mad01/moon-kit/doctor"
 )
 
 // DocsCommand returns the `docs` command: it renders doc (the embedded

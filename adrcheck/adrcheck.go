@@ -10,10 +10,23 @@
 // link: it resolves against the directory of the file that holds it, then
 // from the root, and must name that exact file.
 //
+// A URL is never checked, not even one to this repository's own records:
+// Check does not know the name of its repository. Write a path instead.
+//
 // Check reports a pointer that names no record, a record that needs a pointer
 // and has none from outside its own folder, and two records in one folder
 // that share a number. The caller passes the repository as an fs.FS, so tests
 // can hand it a map.
+//
+// A repository gates itself with a test that calls Check on its own root:
+//
+//	problems, err := adrcheck.Check(os.DirFS("..")) // the path up to the root
+//	if err != nil {
+//		t.Fatal(err)
+//	}
+//	for _, p := range problems {
+//		t.Error(p)
+//	}
 package adrcheck
 
 import (
@@ -24,6 +37,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"unicode"
 )
 
 const (
@@ -47,15 +61,15 @@ var (
 
 // fixtureSources matches the files that are no pointer source and hold no
 // record: their pointers are fixtures or generated text that name records of
-// a made-up or another repository. JSON files, such as present's gallery,
-// examples and lint testdata, need no entry: textExtensions leaves them out.
+// a made-up or another repository. JSON files need no entry: textExtensions
+// leaves them out.
 var fixtureSources = []*regexp.Regexp{
 	// release-please writes these from commit subjects.
 	regexp.MustCompile(`(^|/)CHANGELOG\.md$`),
 	// Test fixtures and eval cases copy text from other repositories.
 	regexp.MustCompile(`(^|/)(testdata|evals)/`),
-	// This package's tests.
-	regexp.MustCompile(`^kit/adrcheck/[^/]+_test\.go$`),
+	// This package's tests, in the repository that holds it.
+	regexp.MustCompile(`^adrcheck/[^/]+_test\.go$`),
 }
 
 // Problem is one broken link between the code and the records.
@@ -229,20 +243,42 @@ func parseRecord(p string, data []byte) (key, record, bool) {
 	return key{folder: dir, number: m[1]}, r, true
 }
 
-// findPointers returns every pointer in one file.
+// findPointers returns every pointer in one file. It skips every URL, one to
+// this repository's own records too, because Check does not know the name of
+// its repository. The slashes of a comment marker with no space after it are
+// not part of the folder.
 func findPointers(p string, data []byte) []pointer {
 	var out []pointer
 	lineNo := 0
 	for line := range strings.Lines(string(data)) {
 		lineNo++
-		for _, m := range pointerPattern.FindAllStringSubmatch(line, -1) {
-			out = append(
-				out,
-				pointer{path: p, line: lineNo, folder: m[1], number: m[2], slug: m[3]},
-			)
+		for _, m := range pointerPattern.FindAllStringSubmatchIndex(line, -1) {
+			if inURL(line, m[2]) {
+				continue
+			}
+			ptr := pointer{
+				path:   p,
+				line:   lineNo,
+				folder: strings.TrimPrefix(line[m[2]:m[3]], "//"),
+				number: line[m[4]:m[5]],
+			}
+			if m[6] >= 0 { // -1 when the pointer has no file name
+				ptr.slug = line[m[6]:m[7]]
+			}
+			out = append(out, ptr)
 		}
 	}
 	return out
+}
+
+// inURL reports whether the text at index start of line belongs to a URL: the
+// run of non-space text it sits in has "://" before the path. The check starts
+// at the run and not at the match, because the match can start in the middle
+// of a URL, after a port for example. The slashes of "://" can open the match.
+func inURL(line string, start int) bool {
+	run := line[strings.LastIndexFunc(line[:start], unicode.IsSpace)+1:]
+	scheme := strings.Index(run, "://")
+	return scheme >= 0 && scheme < start-(len(line)-len(run))
 }
 
 // resolve returns the records ptr names, from the first of its folders that

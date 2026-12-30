@@ -186,7 +186,7 @@ func TestHint(t *testing.T) {
 
 func TestInstructionsStayThreeLines(t *testing.T) {
 	// Ten servers inject this into every session whether or not anything
-	// fails, so the block is hard-capped at three lines (docs/adr/0009).
+	// fails, so the block is hard-capped at three lines.
 	facts := []Facts{
 		splitFacts,
 		{Name: "toss", Bin: "toss", Purpose: "file sharing helper"},

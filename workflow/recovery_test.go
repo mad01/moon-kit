@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/kit/workflow"
+	"github.com/mad01/moon-kit/workflow"
 )
 
 // hookStore is a FileStore that runs a func before the next Save of a run;

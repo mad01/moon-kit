@@ -1,9 +1,10 @@
-# kit/internalnames
+# internalnames
 
 The reader for the shared internal-names files that belt
 (`internal_names.include`) and suspenders (`guard.include`) each name in
-their own config (docs/adr/0016). One package so the file format has one
-implementation.
+their own config
+([thismoon ADR-0016](https://github.com/mad01/thismoon/blob/main/docs/adr/0016-internal-names-one-source.md)).
+One package so the file format has one implementation.
 
 - `File` holds the three lists a names file may carry: `blocked_words`,
   `allowlist`, `allow_phrases`.

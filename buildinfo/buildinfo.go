@@ -1,9 +1,9 @@
-// Package buildinfo reports the build metadata a thismoon component embeds:
-// the short git sha it was built from, the full commit, the component release
-// tag, and when it was built. Component Makefiles inject the package variables
-// with -ldflags (see buildinfo.mk at the repo root); a binary built without
-// them falls back to the vcs stamps the Go toolchain records, which is what a
-// `go install`ed binary carries.
+// Package buildinfo reports the build metadata a component embeds: the short
+// git sha it was built from, the full commit, the component release tag, and
+// when it was built. Component Makefiles inject the package variables with
+// -ldflags (see buildinfo.mk at the root of this repo, which a consumer
+// copies); a binary built without them falls back to the vcs stamps the Go
+// toolchain records, which is what a `go install`ed binary carries.
 //
 // The JSON object is the cross-tool contract every component serves from
 // GET /version and prints for `<binary> version -o json`: four keys, always
@@ -25,7 +25,8 @@ var (
 	Version = devVersion
 	// Commit is the full 40-character git sha.
 	Commit = ""
-	// Tag is the component release tag, e.g. "keep/v0.4.0".
+	// Tag is the component release tag, e.g. "v0.4.0", or "keep/v0.4.0" in a
+	// monorepo that prefixes its tags.
 	Tag = ""
 	// BuildTime is the UTC build timestamp in RFC 3339.
 	BuildTime = ""

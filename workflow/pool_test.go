@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/kit/workflow"
+	"github.com/mad01/moon-kit/workflow"
 )
 
 // blocker is a workflow of one step that sends the run's id on entered

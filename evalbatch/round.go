@@ -8,10 +8,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/mad01/thismoon/kit/workflow"
+	"github.com/mad01/moon-kit/workflow"
 )
 
-// maxRunID is kit/workflow's longest run id.
+// maxRunID is package workflow's longest run id.
 const maxRunID = 128
 
 // Job is one unit of paid work, named by what tells it apart. Two jobs of
@@ -29,8 +29,8 @@ type Job struct {
 // rep, so two jobs whose parts fold to one slug still get two ids, then
 // ".round<n>" from round 2. Round 1 has no round part, so it keeps the id
 // a run from before rounds holds. A round gets the same id in every
-// process, which is how a rerun finds it, and the id fits kit/workflow's
-// rule.
+// process, which is how a rerun finds it, and the id fits package
+// workflow's rule.
 func (j Job) RunID(round int) string {
 	var key []byte
 	for _, p := range j.Parts {

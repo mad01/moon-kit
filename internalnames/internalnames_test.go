@@ -27,7 +27,7 @@ blocked_words:
 allowlist:
   - docs
 allow_phrases:
-  - dotfiles-internalco
+  - tools-internalco
 `)
 	got, err := Read(path)
 	if err != nil {
@@ -36,7 +36,7 @@ allow_phrases:
 	want := File{
 		BlockedWords: []string{"internalco", "InternalCo"},
 		Allowlist:    []string{"docs"},
-		AllowPhrases: []string{"dotfiles-internalco"},
+		AllowPhrases: []string{"tools-internalco"},
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("Read = %+v, want %+v", got, want)

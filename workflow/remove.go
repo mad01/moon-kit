@@ -6,8 +6,8 @@ import (
 )
 
 // Remove deletes the finished run with id from the store, so the id is
-// free for a new run; the Engine never removes a run on its own
-// (docs/adr/0060). It refuses a run, and changes nothing, with an error
+// free for a new run; the Engine never removes a run on its
+// own. It refuses a run, and changes nothing, with an error
 // that wraps ErrInUse, when the run has not finished or its advance still
 // runs in this process, when its parent is in the store and has not
 // finished, or when it is the parent of a run the store holds: remove a

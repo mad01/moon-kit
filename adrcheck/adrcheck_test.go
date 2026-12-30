@@ -7,9 +7,9 @@ import (
 	"testing/fstest"
 )
 
-// repoRoot is the repository this package sits in, as upgradenotes reaches
-// docs/UPGRADING.md: two levels up from the package directory.
-const repoRoot = "../.."
+// repoRoot is the repository this package sits in: one level up from the
+// package directory.
+const repoRoot = ".."
 
 // TestRepoPointers is the gate: a pull request that adds a pointer with no
 // record, or a record nothing points at, fails here with the full list.
@@ -219,13 +219,13 @@ func TestCheck(t *testing.T) {
 				"services/x/internal/y/testdata/a.sh":          "# docs/adr/0009\n",
 				"skills/x/evals/cases/a/source.md":             "See docs/adr/0009-pick.md.\n",
 				"skills/present/gallery/talk.json":             `{"url": "docs/adr/0009-pick.md"}`,
-				"kit/adrcheck/x_test.go":                       "// docs/adr/0009\n",
-				"kit/adrcheck/sub/x_test.go":                   "// docs/adr/0009\n",
+				"adrcheck/x_test.go":                           "// docs/adr/0009\n",
+				"adrcheck/sub/x_test.go":                       "// docs/adr/0009\n",
 				"services/x/README.md":                         "See docs/adr/0009.\n",
 				"services/x/internal/mcpserver/server_test.go": "// Capped at three lines (docs/adr/0009).\n",
 			},
 			want: []string{
-				"kit/adrcheck/sub/x_test.go:1: docs/adr/0009 names no record",
+				"adrcheck/sub/x_test.go:1: docs/adr/0009 names no record",
 				"services/x/README.md:1: docs/adr/0009 names no record",
 				"services/x/internal/mcpserver/server_test.go:1: docs/adr/0009 names no record",
 			},
@@ -268,6 +268,19 @@ func TestFindPointers(t *testing.T) {
 		},
 		{line: "docs/adr/0001 and docs/adr/0002", want: []string{"docs/adr/0001", "docs/adr/0002"}},
 		{line: "ADR-0009, ADR 0009, adr-0009"},
+		{line: "//docs/adr/0009", want: []string{"docs/adr/0009"}},
+		{line: "x := 1 //docs/adr/0009-gone.md", want: []string{"docs/adr/0009-gone.md"}},
+		{line: "https://github.com/o/r/blob/main/docs/adr/0009-x.md"},
+		{line: "https://localhost:8080/docs/adr/0009-x.md"},
+		{line: "https://user@example.com/~me/a%20b/docs/adr/0009-x.md"},
+		{
+			line: "[docs/adr/0001](https://example.com/docs/adr/0009-x.md)",
+			want: []string{"docs/adr/0001"},
+		},
+		{
+			line: "[x](https://example.com/docs/adr/0009-x.md), docs/adr/0001",
+			want: []string{"docs/adr/0001"},
+		},
 		{line: "readr/0001, docs/adr/00012, docs/adr/0001x, docs/adr/"},
 	}
 	for _, tt := range tests {

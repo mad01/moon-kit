@@ -1,8 +1,11 @@
-# Shared build metadata for thismoon components, injected into the
-# github.com/mad01/thismoon/buildinfo package at link time.
+# Build metadata, injected into the github.com/mad01/moon-kit/buildinfo
+# package at link time. That package comes in as a module dependency; -X sets
+# it by import path, so it works from the module cache too.
 #
-# Include it from a component Makefile after setting COMPONENT (the name the
-# component's release tags are prefixed with), then link with the flags:
+# Nothing in this repo includes this file: moon-kit builds no binary. A repo
+# that builds one copies it. Set COMPONENT (the name the component's release
+# tags are prefixed with), include the copy from the Makefile, then link with
+# the flags:
 #
 #     COMPONENT := moondb
 #     include ../../buildinfo.mk
@@ -10,18 +13,17 @@
 #     build:
 #     	go build -ldflags "$(BUILDINFO_LDFLAGS)" -o $(BIN) ./cmd/moondb
 #
-# The relative include path holds on fleet machines too: ralph's sources cache
-# preserves the repo layout, and component Makefiles always run with the
-# component directory as the working directory.
+# A repo that ships one tool tags plain vX.Y.Z. Its copy drops the COMPONENT
+# check and matches 'v*' in GIT_TAG.
 #
 # Every git command falls back to an empty value outside a checkout, so a build
-# from `git archive` output (the clean-checkout CI gate) still links.
+# from `git archive` output still links.
 
 ifndef COMPONENT
 $(error COMPONENT must be set before including buildinfo.mk)
 endif
 
-BUILDINFO_PKG := github.com/mad01/thismoon/buildinfo
+BUILDINFO_PKG := github.com/mad01/moon-kit/buildinfo
 
 GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo "dev")
 GIT_SHA    := $(shell git rev-parse HEAD 2>/dev/null)

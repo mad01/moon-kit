@@ -27,7 +27,7 @@ func (r *Run) Start(name, id string, input any) error {
 	}
 	if !r.rec.HasChildren {
 		// On disk before the first child exists, so the cancel cascade and
-		// Remove, which skip a run without it, miss no child (docs/adr/0060).
+		// Remove, which skip a run without it, miss no child.
 		r.rec.HasChildren = true
 		if err := r.save(); err != nil {
 			return err

@@ -1,0 +1,23 @@
+# moon-kit
+
+> moon-kit is a Go library of small shared packages for a family of local command-line tools and services: config paths, operating docs, self-checks, build metadata, durable workflows, repo discovery, secret scanning and test gates.
+
+moon-kit is one Go module, `github.com/mad01/moon-kit`, under the MIT license. It has no binary. Add it with `go get github.com/mad01/moon-kit@latest` and import the packages by name, such as `github.com/mad01/moon-kit/confdir`. `go doc github.com/mad01/moon-kit/<package>` prints a package's contract.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/mad01/moon-kit/main/README.md): what moon-kit is, every package in one line, how to depend on it, and the compatibility rule
+- [Why](https://raw.githubusercontent.com/mad01/moon-kit/main/why.md): why the shared code is a module of its own
+- [Security](https://raw.githubusercontent.com/mad01/moon-kit/main/SECURITY.md): what counts as a security issue and how to report one
+
+## Packages with a page of their own
+
+- [repofind](https://raw.githubusercontent.com/mad01/moon-kit/main/repofind/README.md): how repos are found and named, and who depends on it
+- [internalnames](https://raw.githubusercontent.com/mad01/moon-kit/main/internalnames/README.md): the names file format that belt and suspenders share
+- [secretscan](https://raw.githubusercontent.com/mad01/moon-kit/main/secretscan/README.md): the secret scanner's rules, scan methods and suppression
+
+## Working on moon-kit
+
+- [Architecture](https://raw.githubusercontent.com/mad01/moon-kit/main/architecture.md): the packages, what imports what, and the files and variables they touch
+- [Releasing](https://raw.githubusercontent.com/mad01/moon-kit/main/docs/releasing.md): how a version is cut, and how to verify a module download
+- [Agent instructions](https://raw.githubusercontent.com/mad01/moon-kit/main/CLAUDE.md): the rules and invariants for a coding agent that changes this repo

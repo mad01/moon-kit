@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/kit/evalbatch"
-	"github.com/mad01/thismoon/kit/workflow"
+	"github.com/mad01/moon-kit/evalbatch"
+	"github.com/mad01/moon-kit/workflow"
 )
 
 // saved is what a fake call saves: an answer, or the error of an error row.

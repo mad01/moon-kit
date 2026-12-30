@@ -1,4 +1,4 @@
-// Package confdirtest points every directory kit/confdir resolves inside a
+// Package confdirtest points every directory confdir resolves inside a
 // test's own home.
 //
 // Faking HOME alone is not enough. confdir honors XDG_CONFIG_HOME and

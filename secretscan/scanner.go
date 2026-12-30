@@ -1,7 +1,7 @@
 // Package secretscan detects secrets in files, lines, and the git index. It
 // is the scanning engine behind the suspenders pre-commit hook and its scan
-// and history commands, kept in kit so other components scan with the same
-// rules.
+// and history commands, kept in this library so other tools scan with the
+// same rules.
 //
 // DefaultRules and DefaultFileRules are the built-in rule sets, and New
 // builds a Scanner over a rule slice. A Finding keeps the unredacted match in
@@ -27,7 +27,7 @@ import (
 
 	"github.com/gobwas/glob"
 
-	"github.com/mad01/thismoon/kit/repofind"
+	"github.com/mad01/moon-kit/repofind"
 )
 
 // ErrFindingsFound is returned when scan finds secrets and --fail-on-findings is set.

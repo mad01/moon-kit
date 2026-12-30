@@ -1,0 +1,93 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# A new push to a PR cancels that PR's older run. Pushes to main key on the
+# commit, so every main commit keeps its run.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    name: Lint, vet, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
+        with:
+          version: v2.15.0
+
+      - name: Vet
+        run: go vet ./...
+
+      # adrcheck and ticketcheck also check this repo here: a pointer to a
+      # missing decision record or a private tracker ID fails their tests.
+      - name: Test
+        run: go test ./...
+
+      - name: Build
+        run: go build ./...
+
+  # llms.txt is the docs index agents and LLM crawlers read. A link to a moved
+  # file is dead, and every doc at the root and in docs/ must be in it.
+  llms:
+    name: llms.txt links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: llms.txt links resolve and cover the docs
+        run: |
+          if [ ! -f llms.txt ]; then
+            echo "::error::llms.txt is missing"
+            exit 1
+          fi
+          # Links into this repo, raw or blob form, as repo-relative paths.
+          paths=$({ grep -oE 'mad01/moon-kit/(blob/)?main/[^)#[:space:]]+' llms.txt || true; } \
+            | sed -E 's#^mad01/moon-kit/(blob/)?main/##' | sort -u)
+          fail=0
+          for f in *.md docs/*.md; do
+            # AGENTS.md is a symlink to CLAUDE.md. release-please adds
+            # CHANGELOG.md in a PR of its own, which can't edit llms.txt.
+            case "$f" in AGENTS.md | CHANGELOG.md) continue ;; esac
+            grep -qxF "$f" <<<"$paths" || { echo "::error file=llms.txt::${f} has no line in llms.txt"; fail=1; }
+          done
+          for p in $paths; do
+            [ -f "$p" ] || { echo "::error file=llms.txt::llms.txt links to ${p}, which does not exist"; fail=1; }
+          done
+          exit "$fail"
+
+  # One conclusion to wait on before a merge, and the one required check. A
+  # skipped job passes; a failed or cancelled one fails it.
+  ci-ok:
+    needs:
+      - go
+      - llms
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every needed job succeeded or was skipped
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          bad=$(echo "$NEEDS" | jq -r '[to_entries[]
+            | select(.value.result == "failure" or .value.result == "cancelled")
+            | .key] | join(", ")')
+          if [ -n "$bad" ]; then
+            echo "::error::failed or cancelled: $bad"
+            exit 1
+          fi
