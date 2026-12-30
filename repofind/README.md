@@ -49,13 +49,13 @@ this in its guard (`internal/guard` in
 `write-internal-names` (`internal/guard/writenames.go` in
 [mad01/belt](https://github.com/mad01/belt), which adds a minimum-length
 floor). Changing how this package walks or parses
-changes both tools' derived block sets at once — which is the point, and
-also the caution.
+changes both tools' derived block sets at once. That is the point, and also
+the caution.
 
 ## Who uses it
 
 Both consumers live in their own repos and import this package at a pinned
-thismoon version, so a change here reaches each one with its next bump.
+moon-kit version, so a change here reaches each one with its next bump.
 
 | Consumer | Walks | For |
 |---|---|---|
@@ -70,8 +70,8 @@ on the machine often, so csl carries its own subprocess-free BFS
 also captures the host; it imports only `ExpandHome` from here. The two
 walkers agree on the shape of the result (stop at the first `.git`, follow
 a `.git` pointer file to its git directory, name from the origin remote,
-directory-name fallback) without sharing code — see
-that repo's `docs/architecture.md`, "Repo discovery".
+directory-name fallback) without sharing code. See that repo's
+`docs/architecture.md`, "Repo discovery".
 
 Everything above is walk-time discovery, run while a tool builds a name set
 or an index. Per-invocation code (belt's hooks, the pre-commit script) never

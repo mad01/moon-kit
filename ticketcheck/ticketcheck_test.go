@@ -7,7 +7,9 @@ import (
 	"testing/fstest"
 )
 
-const repoRoot = "../.."
+// repoRoot is the repository this package sits in: one level up from the
+// package directory.
+const repoRoot = ".."
 
 // TestRepoHasNoTrackerIDs is the check itself: a pull request that adds a
 // private tracker ID to a comment or a doc fails here.

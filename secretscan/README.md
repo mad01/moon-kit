@@ -1,8 +1,8 @@
-# kit/secretscan
+# secretscan
 
 The secret scanner behind [suspenders](https://github.com/mad01/suspenders), which
 imports this package at a pinned version: the built-in detection rules, entropy
-gating, per-repo suppression, and redaction. It lives in kit so any component
+gating, per-repo suppression, and redaction. It lives here so any tool
 that needs to catch a checked-in secret uses the same rules as the pre-commit
 hook.
 
@@ -31,4 +31,4 @@ hook.
   fsmonitor command and hooks turned off.
 
 Adding or tuning a rule: `docs/working-on-it.md` in
-[mad01/suspenders](https://github.com/mad01/suspenders). Run the rule tests with `go test ./kit/secretscan/`.
+[mad01/suspenders](https://github.com/mad01/suspenders). Run the rule tests with `go test ./secretscan/`.

@@ -1,0 +1,11 @@
+apiVersion: catalog.mad01/v1alpha1
+kind: Component
+metadata:
+  name: moon-kit
+  description: Shared Go packages behind the thismoon tools (config paths, operating docs, doctor checks, durable workflows, test gates)
+  tags: [go, library]
+spec:
+  type: library
+  lifecycle: production
+  owner: mad01
+  system: thismoon

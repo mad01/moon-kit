@@ -48,7 +48,7 @@ func ListTools(t testing.TB, s *mcp.Server) []*mcp.Tool {
 }
 
 // VerifyToolAnnotations asserts every tool s advertises carries the
-// annotation contract this repo requires: a spec-legal name, a
+// annotation contract this package requires: a spec-legal name, a
 // description, and annotations that make the read-only and open-world
 // decisions explicit. A read-only tool must not claim a destructive or
 // idempotent hint (the spec defines both only for writes); a writing tool

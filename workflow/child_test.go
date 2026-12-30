@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/kit/workflow"
+	"github.com/mad01/moon-kit/workflow"
 )
 
 // double is a child workflow whose output is twice its input.

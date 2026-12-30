@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/kit/workflow"
+	"github.com/mad01/moon-kit/workflow"
 )
 
 // removeStore is a hookStore that counts the Deletes of each run, can fail

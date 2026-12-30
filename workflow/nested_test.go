@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/kit/workflow"
+	"github.com/mad01/moon-kit/workflow"
 )
 
 // outerOnce is a workflow of one step, outer, tried once, whose function

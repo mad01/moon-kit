@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/kit/workflow"
+	"github.com/mad01/moon-kit/workflow"
 )
 
 // alarmsAt reports whether the clock's pending alarms are at exactly want.

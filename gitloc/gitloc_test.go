@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/kit/firstlaunchtest"
+	"github.com/mad01/moon-kit/firstlaunchtest"
 )
 
 const sha = "1a612e4313cddd60ef596c66f2fccaacea2e8410"
@@ -182,11 +182,11 @@ func TestCanonicalRepo(t *testing.T) {
 	tests := []struct {
 		in, want string
 	}{
-		{"git@github.com:mad01/dotfiles.git", "github.com/mad01/dotfiles"},
-		{"https://github.com/mad01/dotfiles.git", "github.com/mad01/dotfiles"},
-		{"https://github.com/mad01/dotfiles", "github.com/mad01/dotfiles"},
-		{"ssh://git@github.com/mad01/dotfiles.git", "github.com/mad01/dotfiles"},
-		{"ssh://git@github.com:22/mad01/dotfiles.git", "github.com/mad01/dotfiles"},
+		{"git@github.com:mad01/thismoon.git", "github.com/mad01/thismoon"},
+		{"https://github.com/mad01/thismoon.git", "github.com/mad01/thismoon"},
+		{"https://github.com/mad01/thismoon", "github.com/mad01/thismoon"},
+		{"ssh://git@github.com/mad01/thismoon.git", "github.com/mad01/thismoon"},
+		{"ssh://git@github.com:22/mad01/thismoon.git", "github.com/mad01/thismoon"},
 		{"/local/path/repo", ""},
 		{"", ""},
 	}

@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/buildinfo"
-	"github.com/mad01/thismoon/kit/agentdoc"
+	"github.com/mad01/moon-kit/agentdoc"
+	"github.com/mad01/moon-kit/buildinfo"
 )
 
 // splitFacts is a sample service whose binary is named apart from its

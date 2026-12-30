@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/kit/firstlaunchtest"
+	"github.com/mad01/moon-kit/firstlaunchtest"
 )
 
 // fakeClaudeScript stands in for the CLI. It records its arguments, its

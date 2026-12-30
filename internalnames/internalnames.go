@@ -1,7 +1,8 @@
 // Package internalnames reads the shared internal-names files that belt and
 // suspenders each include from their own config. A names file carries up
-// to three lists and nothing else; an unknown key is an error
-// (docs/adr/0016).
+// to three lists and nothing else; an unknown key is an error.
+// The decision is thismoon ADR-0016:
+// https://github.com/mad01/thismoon/blob/main/docs/adr/0016-internal-names-one-source.md
 //
 // Read returns the lists as written. Each consumer applies its own
 // derivation rules (case folding, minimum length, deduplication) on top,

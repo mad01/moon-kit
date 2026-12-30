@@ -23,8 +23,11 @@ const (
 var loopbackNames = []string{"localhost", "127.0.0.1", "[::1]"}
 
 // LocalOnly wraps next so that a request a web page could have sent never
-// reaches it, for a service on loopback that authenticates nothing
-// (docs/adr/0011). It refuses a request whose Host is not a loopback name
+// reaches it, for a service on loopback that authenticates nothing.
+// The decision is thismoon ADR-0011:
+// https://github.com/mad01/thismoon/blob/main/docs/adr/0011-config-conventions.md
+//
+// It refuses a request whose Host is not a loopback name
 // with the port the request came in on: a page on a name rebound to
 // 127.0.0.1 sends its own name, and d-man's proxy sends the backend's
 // address. Then it refuses a cross-origin request that changes state, by
