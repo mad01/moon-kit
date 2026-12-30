@@ -1,0 +1,6 @@
+# The scanner's own detection rules and test inputs are full of secret-shaped
+# strings by design. The suspenders commit hook reads this list, and applies
+# it only in a repo its config trusts.
+paths:
+  - "**/secretscan/*_test.go"
+  - "**/secretscan/rules.go"
