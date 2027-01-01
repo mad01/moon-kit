@@ -10,10 +10,11 @@ A "component" in the comments is a tool or service that imports the package.
 ## Commands
 
 ```bash
-make check    # build, test and lint: the gate
+make check    # build, test, lint and llms: the gate
 make build    # go build ./...
 make test     # go test ./...
 make lint     # golangci-lint run ./...
+make llms     # check the links in llms.txt
 make fmt      # golines with gofumpt, 100 columns
 make install  # prints that a library has nothing to install
 ```
