@@ -10,6 +10,7 @@ A "component" in the comments is a tool or service that imports the package.
 ## Commands
 
 ```bash
+make check    # build, test and lint: the gate
 make build    # go build ./...
 make test     # go test ./...
 make lint     # golangci-lint run ./...
@@ -17,7 +18,8 @@ make fmt      # golines with gofumpt, 100 columns
 make install  # prints that a library has nothing to install
 ```
 
-Run build, test and lint before you call a change done.
+A change is done when `make check` passes after the last edit. Report its
+last lines and its exit code.
 
 ## Conventions
 

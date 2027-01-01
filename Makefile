@@ -1,4 +1,4 @@
-.PHONY: build install test tidy fmt lint
+.PHONY: build install test tidy fmt lint check
 
 build:
 	go build ./...
@@ -18,3 +18,6 @@ fmt:
 
 lint:
 	golangci-lint run ./...
+
+# The gate: a change is done when this passes after the last edit.
+check: build test lint
