@@ -1,6 +1,6 @@
 # moon-kit
 
-![moon-kit: shared Go packages for a family of local tools. A pixel art moon holds a wrench and a box of tools.](docs/banner.png)
+![moon-kit: shared Go packages for a family of local tools. A hand-drawn style moon holds a wrench and reaches into a box of tools.](docs/banner.png)
 
 Shared Go packages for a family of local command-line tools and services:
 [thismoon](https://github.com/mad01/thismoon),
